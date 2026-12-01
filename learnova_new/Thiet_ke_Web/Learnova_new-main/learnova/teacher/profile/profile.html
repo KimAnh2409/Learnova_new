@@ -1,0 +1,182 @@
+<section class="page-pf">
+  <form class="card pf-main" id="pf-form" novalidate>
+    <div class="pf-avatar-row">
+      <span class="pf-avatar" id="pf-avatar" aria-hidden="true"></span>
+      <div class="pf-avatar-info">
+        <h2 class="card-title" id="pf-title"></h2>
+        <p class="card-sub" id="pf-photo-hint">JPG, PNG (tối đa 5MB)</p>
+        <div class="pf-photo-actions">
+          <button type="button" class="btn btn-sm" id="pf-photo">
+            Thay đổi ảnh
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            id="pf-photo-save"
+            hidden
+          >
+            Lưu ảnh
+          </button>
+          <button type="button" class="btn btn-sm" id="pf-photo-cancel" hidden>
+            Hủy
+          </button>
+          <button type="button" class="btn btn-sm" id="pf-photo-remove" hidden>
+            Xóa ảnh
+          </button>
+        </div>
+        <input type="file" id="pf-file" accept="image/jpeg,image/png" hidden />
+        <p
+          class="pf-error pf-photo-error"
+          id="pf-photo-error"
+          role="alert"
+          hidden
+        ></p>
+      </div>
+    </div>
+    <div class="pf-grid">
+      <div class="field">
+        <label for="pf-name">Họ và tên *</label
+        ><input
+          class="input"
+          id="pf-name"
+          required
+          aria-required="true"
+          autocomplete="name"
+        />
+      </div>
+      <div class="field">
+        <label for="pf-dob">Ngày sinh</label
+        ><input class="input" id="pf-dob" type="date" />
+      </div>
+      <div class="field">
+        <label for="pf-phone">Số điện thoại *</label
+        ><input
+          class="input"
+          id="pf-phone"
+          type="tel"
+          required
+          aria-required="true"
+          autocomplete="tel"
+        />
+      </div>
+      <div class="field">
+        <label for="pf-email">Email *</label
+        ><input
+          class="input"
+          id="pf-email"
+          type="email"
+          required
+          aria-required="true"
+          autocomplete="email"
+        />
+      </div>
+      <div class="field">
+        <label for="pf-role">Tài khoản</label
+        ><select class="select" id="pf-role" disabled>
+          <option>Giáo viên</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pf-school">Đơn vị công tác</label
+        ><input class="input" id="pf-school" />
+      </div>
+      <div class="field">
+        <label for="pf-subjects">Môn phụ trách</label
+        ><input class="input" id="pf-subjects" readonly />
+      </div>
+      <div class="field">
+        <label for="pf-addr">Địa chỉ</label
+        ><input
+          class="input"
+          id="pf-addr"
+          placeholder="Ví dụ: Hà Nội-Việt Nam"
+        />
+      </div>
+    </div>
+    <h3 class="pf-sub">Đổi mật khẩu</h3>
+    <!-- <p class="card-sub pf-hint">
+      Bản demo: mật khẩu hiện tại mặc định là <strong>Learnova@123</strong>. Mật
+      khẩu chỉ được lưu (dạng băm) trên trình duyệt này.
+    </p>   -->
+    <div class="pf-grid">
+      <div class="field">
+        <label for="pf-old">Mật khẩu cũ</label
+        ><input
+          class="input"
+          id="pf-old"
+          type="password"
+          placeholder="Nhập mật khẩu cũ"
+          autocomplete="current-password"
+        />
+      </div>
+      <div class="field">
+        <label for="pf-new">Mật khẩu mới</label
+        ><input
+          class="input"
+          id="pf-new"
+          type="password"
+          placeholder="Ít nhất 8 ký tự"
+          autocomplete="new-password"
+        />
+      </div>
+    </div>
+    <p class="pf-error" id="pf-error" role="alert" hidden></p>
+    <button class="btn btn-primary pf-save" type="submit">Lưu thông tin</button>
+  </form>
+
+  <aside class="pf-side">
+    <div class="card">
+      <h2 class="card-title">Thanh toán</h2>
+      <p class="card-sub" id="pf-plan-text"></p>
+      <a class="btn btn-primary pf-plan" href="#/billing">Xem gói dịch vụ</a>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Thiết bị đã đăng nhập gần đây</h2>
+      <ul class="pf-devices" id="pf-devices"></ul>
+    </div>
+    <div class="card pf-danger">
+      <h2 class="card-title">Xóa tài khoản</h2>
+      <p>Hành động này không thể hoàn tác, xác nhận kỹ trước khi thao tác.</p>
+      <button type="button" class="btn btn-danger pf-danger-btn" id="pf-delete">
+        Xóa tài khoản
+      </button>
+    </div>
+  </aside>
+
+  <dialog
+    class="dialog pf-dialog"
+    id="pf-del-dialog"
+    aria-labelledby="pf-del-title"
+  >
+    <div class="dialog-head">
+      <h2 id="pf-del-title">Xóa tài khoản</h2>
+      <button type="button" class="dialog-x" id="pf-del-x" aria-label="Đóng">
+        ×
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>
+        Toàn bộ thông tin cá nhân, ảnh đại diện, cài đặt và dữ liệu lưu trên
+        trình duyệt này sẽ bị xóa. Hành động này không thể hoàn tác.
+      </p>
+      <div class="field">
+        <label for="pf-del-input"
+          >Gõ <strong>XOA</strong> (chữ in hoa) để xác nhận</label
+        >
+        <input
+          class="input"
+          id="pf-del-input"
+          autocomplete="off"
+          autocapitalize="characters"
+          placeholder="XOA"
+        />
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="pf-del-cancel">Hủy</button>
+      <button type="button" class="btn btn-danger" id="pf-del-ok" disabled>
+        Xóa vĩnh viễn
+      </button>
+    </div>
+  </dialog>
+</section>

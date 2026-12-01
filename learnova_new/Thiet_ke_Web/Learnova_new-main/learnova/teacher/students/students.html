@@ -1,0 +1,58 @@
+<section class="page-students">
+  <div class="toolbar">
+    <select class="select" id="st-class"></select>
+    <input class="input grow" id="st-search" type="search" placeholder="Tìm theo tên, mã học sinh, tên hoặc số điện thoại phụ huynh...">
+    <select class="select" id="st-link" aria-label="Liên kết phụ huynh"><option value="">Phụ huynh: Tất cả</option><option value="linked">Đã liên kết</option><option value="pending">Chờ xác nhận</option><option value="none">Chưa liên kết</option></select>
+    <button class="btn btn-primary" id="st-add">+ Thêm học sinh</button>
+  </div>
+  <div class="stat-grid st-stats" id="st-stats"></div>
+  <div class="card">
+    <h2 class="card-title">Danh sách học sinh</h2>
+    <div class="table-wrap st-table">
+      <table class="table">
+        <colgroup><col style="width:180px"><col style="width:135px"><col style="width:110px"><col style="width:170px"><col><col style="width:150px"><col style="width:164px"></colgroup>
+        <thead><tr><th>Họ và tên</th><th>Mã học sinh</th><th>Ngày sinh</th><th>Phụ huynh</th><th>Liên hệ</th><th>Liên kết</th><th>Thao tác</th></tr></thead>
+        <tbody id="st-body"></tbody>
+      </table>
+    </div>
+    <div class="st-foot"><span class="muted" id="st-range"></span><div class="pagination" id="st-pages"></div></div>
+  </div>
+
+  <dialog class="dialog" id="st-dialog" aria-labelledby="st-d-title">
+    <div class="dialog-head"><div><h2 id="st-d-title"></h2><p class="card-sub" id="st-d-sub"></p></div><button class="dialog-x" data-close aria-label="Đóng">×</button></div>
+    <div class="dialog-body" id="st-d-body"></div>
+    <div class="dialog-foot" id="st-d-foot"></div>
+  </dialog>
+  <dialog class="dialog" id="st-add-dialog" aria-labelledby="st-add-title">
+    <div class="dialog-head"><div><h2 id="st-add-title">Thêm học sinh</h2><p class="card-sub" id="sa-intro">Điền thông tin học sinh. Các trường có dấu * là bắt buộc.</p></div><button type="button" class="dialog-x" data-close aria-label="Đóng">×</button></div>
+    <form id="st-add-form" class="st-add-form" novalidate>
+      <div class="dialog-body">
+        <div class="st-form">
+          <div class="field st-full"><label for="sa-name">Họ và tên học sinh *</label><input class="input" id="sa-name" name="name" required maxlength="100" autocomplete="off"></div>
+          <div class="field"><label for="sa-id">Mã học sinh</label><input class="input" id="sa-id" readonly aria-describedby="sa-id-note"><small class="muted" id="sa-id-note">Mã do hệ thống tự tạo.</small></div>
+          <div class="field"><label for="sa-class">Lớp *</label><select class="select" id="sa-class" name="classId" required></select></div>
+          <div class="field"><label for="sa-dob">Ngày sinh *</label><input class="input" id="sa-dob" name="dob" type="date" required min="1900-01-01"></div>
+          <div class="field"><label for="sa-gender">Giới tính *</label><select class="select" id="sa-gender" name="gender" required><option value="">Chọn giới tính</option><option>Nam</option><option>Nữ</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="sa-has-parent">Thêm thông tin phụ huynh</label>
+        <fieldset class="st-parent-fields" id="sa-parent-fields" disabled hidden>
+          <legend>Thông tin phụ huynh</legend>
+          <p class="card-sub" id="sa-parent-note">Phụ huynh mới sẽ có trạng thái Chờ xác nhận.</p>
+          <div class="st-form">
+            <div class="field"><label for="sa-parent-name">Họ và tên phụ huynh *</label><input class="input" id="sa-parent-name" name="parentName" required maxlength="100"></div>
+            <div class="field"><label for="sa-relation">Quan hệ *</label><select class="select" id="sa-relation" name="relation" required><option>Mẹ</option><option>Bố</option><option>Ông</option><option>Bà</option><option>Người giám hộ</option></select></div>
+            <div class="field"><label for="sa-phone">Số điện thoại *</label><input class="input" id="sa-phone" name="phone" type="tel" required placeholder="0900 000 000" maxlength="20"></div>
+            <div class="field"><label for="sa-email">Email</label><input class="input" id="sa-email" name="email" type="email" placeholder="phuhuynh@example.com" maxlength="254"></div>
+          </div>
+        </fieldset>
+        <p class="st-error" id="sa-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot"><button type="button" class="btn" data-close>Hủy</button><button type="submit" class="btn btn-primary" id="sa-submit">Thêm học sinh</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="st-delete-dialog" aria-labelledby="st-delete-title">
+    <div class="dialog-head"><h2 id="st-delete-title">Xóa học sinh</h2><button type="button" class="dialog-x" data-close aria-label="Đóng">×</button></div>
+    <div class="dialog-body"><p id="st-delete-note"></p><p class="st-error" id="st-delete-error" role="alert" hidden></p></div>
+    <div class="dialog-foot"><button type="button" class="btn" data-close>Hủy</button><button type="button" class="btn st-danger" id="st-delete-confirm">Xóa học sinh</button></div>
+  </dialog>
+</section>

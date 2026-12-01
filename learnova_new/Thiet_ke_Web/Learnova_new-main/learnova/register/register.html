@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký – Learnova</title>
+  <meta name="description" content="Tạo tài khoản Learnova để kết nối lớp học và cùng theo dõi tiến bộ.">
+  <link rel="icon" type="image/png" href="../assets/images/learnova-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../login/login.css">
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+  <div class="announce">Một không gian học tập. Ba vai trò cùng kết nối.</div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../landing_page/landing_page.html" aria-label="Learnova – về trang chủ"><img src="../assets/images/learnova-logo.png" width="200" height="67" alt="Learnova – Learn.Track.Grow"></a>
+      <a class="home" href="../landing_page/landing_page.html"><span class="home-label">Về trang giới thiệu</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap login-grid">
+      <section class="story" aria-labelledby="story-title">
+        <p class="tag">MỘT KHỞI ĐẦU MỚI</p>
+        <h2 id="story-title">Bắt đầu hôm nay.<br><span>Cùng nhau tiến bộ.</span></h2>
+        <p class="story-copy">Tạo không gian của bạn, kết nối với lớp học và đồng hành trên từng bước trưởng thành.</p>
+        <div class="progress-card" aria-hidden="true">
+          <div class="progress-head"><div><p class="progress-kicker">HÀNH TRÌNH BẮT ĐẦU TỪ BẠN</p><p class="progress-title">Từng bước, tốt hơn.</p></div><span class="progress-arrow">↗</span></div>
+          <div class="chart"><i style="--height: 18%"></i><i style="--height: 29%"></i><i style="--height: 42%"></i><i style="--height: 56%"></i><i style="--height: 69%"></i><i style="--height: 84%"></i><i style="--height: 100%"></i></div>
+        </div>
+        <p class="roles">Lớp học kết nối &nbsp;·&nbsp; Tiến bộ mỗi ngày</p>
+      </section>
+      <section class="form-panel" id="registration-panel" aria-labelledby="register-title">
+        <div id="register-content">
+          <p class="tag">CHÀO BẠN, ĐÂY LÀ LEARNOVA</p>
+          <h1 id="register-title">Tạo tài khoản</h1>
+          <p class="intro">Bắt đầu hành trình học tập theo cách của bạn.</p>
+          <form id="register-form">
+            <fieldset class="account-type">
+              <legend>Bạn tham gia với vai trò</legend>
+              <label class="role-option"><input type="radio" name="role" value="teacher" checked><span>Giáo viên</span></label>
+              <label class="role-option"><input type="radio" name="role" value="student"><span>Học sinh</span><small>Sắp có</small></label>
+            </fieldset>
+            <fieldset class="credentials" id="register-credentials">
+              <div class="field"><label for="full-name">Họ và tên</label><div class="control"><input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Nhập họ và tên của bạn" minlength="2" maxlength="80" required></div></div>
+              <div class="field"><label for="email">Email</label><div class="control"><input id="email" name="email" type="email" autocomplete="email" placeholder="Nhập địa chỉ email" maxlength="254" required></div></div>
+              <div class="password-grid">
+                <div class="field"><label for="password">Mật khẩu</label><div class="control"><input class="password-input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Tạo mật khẩu" minlength="8" maxlength="128" aria-describedby="password-hint" required><button class="show-password" type="button" data-password-toggle="password" aria-controls="password" aria-pressed="false">Hiện</button></div></div>
+                <div class="field"><label for="confirm-password">Xác nhận mật khẩu</label><div class="control"><input class="password-input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" minlength="8" maxlength="128" required><button class="show-password" type="button" data-password-toggle="confirm-password" aria-controls="confirm-password" aria-pressed="false">Hiện</button></div></div>
+              </div>
+              <p class="field-hint" id="password-hint">Mật khẩu từ 8 đến 128 ký tự.</p>
+            </fieldset>
+            <p class="login-status" id="register-status" role="status" aria-live="polite" hidden></p>
+            <button class="submit" id="register-submit" type="submit"><span id="register-button-label">Tạo tài khoản</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="signup">Đã có tài khoản? <a class="text-link" id="back-to-login" href="../login/login.html">Đăng nhập</a></p>
+        </div>
+        <div class="registration-success" id="registration-success" tabindex="-1" hidden>
+          <p class="tag">CHÀO MỪNG ĐẾN VỚI LEARNOVA</p>
+          <h2 class="success-title" id="success-title">Đăng ký thành công!</h2>
+          <p class="intro">Tài khoản giáo viên của <strong id="registered-name"></strong> đã sẵn sàng.</p>
+          <p class="success-email" id="registered-email"></p>
+          <p class="intro">Đăng nhập để bắt đầu khám phá không gian của bạn.</p>
+          <a class="submit" href="../login/login.html">Đăng nhập ngay <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="form-end">Learn. Track. Grow.</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><p>© 2026 Learnova. Cùng nhau tiến bộ mỗi ngày.</p><a class="support" href="mailto:support@learnova.vn">Cần hỗ trợ? &nbsp; support@learnova.vn ↗</a></div></footer>
+  <script type="module" src="register.js"></script>
+</body>
+</html>

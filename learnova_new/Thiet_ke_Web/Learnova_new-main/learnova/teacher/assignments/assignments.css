@@ -1,0 +1,14 @@
+.asg-head { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.asg-table td:first-child { font-weight: var(--fw-semibold); min-width: 240px; }
+.asg-table td:first-child small { display: block; font-weight: var(--fw-regular); color: var(--color-muted); }
+.asg-progress { min-width: 170px; font-size: var(--fs-xs); color: var(--color-muted); }
+.asg-progress i { display: block; height: 6px; margin-top: 5px; border-radius: 3px; background: var(--color-chrome); overflow: hidden; }
+.asg-progress b { display: block; height: 100%; background: var(--color-primary); }
+.page-asg { display: grid; gap: var(--space-4); }
+.asg-title { border: 0; padding: 0; background: none; color: var(--color-primary-dark); text-align: left; font-weight: 600; text-decoration: underline; }
+.asg-dialog { width: min(900px, 94vw); }
+.asg-form { display: grid; gap: 16px; }
+.asg-form > label { display: grid; gap: 6px; }
+.asg-form fieldset { border: 1px solid var(--color-border); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 16px; }
+.asg-work { background: var(--color-bg); padding: 16px; border-radius: 12px; overflow-wrap: anywhere; }
+.asg-table td:last-child { min-width: 190px; }

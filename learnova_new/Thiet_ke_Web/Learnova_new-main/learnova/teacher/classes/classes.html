@@ -1,0 +1,48 @@
+<section class="page-classes">
+  <div class="toolbar">
+    <input class="input grow" id="cl-search" type="search" placeholder="Tìm kiếm theo tên lớp, mã lớp...">
+    <select class="select" id="cl-grade"><option value="">Tất cả khối</option></select>
+    <select class="select" id="cl-status" aria-label="Trạng thái lớp"><option value="Đang hoạt động">Đang hoạt động</option><option value="all">Tất cả trạng thái</option><option value="Đã kết thúc">Đã kết thúc</option><option value="Lưu trữ">Lưu trữ</option></select>
+    <button class="btn btn-primary" id="cl-add">+ Thêm lớp</button>
+  </div>
+  <div class="stat-grid cl-stats" id="cl-stats"></div>
+  <div class="card">
+    <h2 class="card-title">Các lớp đang quản lý</h2>
+    <p class="card-sub">Chọn Chi tiết để xem danh sách học sinh và phụ huynh của lớp.</p>
+    <div class="table-wrap cl-table">
+      <table class="table">
+        <colgroup><col class="cl-col-name"><col class="cl-col-code"><col class="cl-col-size"><col class="cl-col-parent"><col class="cl-col-status"><col><col class="cl-col-actions"></colgroup>
+        <thead><tr><th>Tên lớp</th><th>Mã lớp</th><th>Sĩ số</th><th>Phụ huynh liên kết</th><th>Trạng thái</th><th>Hoạt động gần đây</th><th>Thao tác</th></tr></thead>
+        <tbody id="cl-body"></tbody>
+      </table>
+    </div>
+    <div class="cl-foot"><span class="muted" id="cl-total" aria-live="polite"></span><label class="cl-page-size">Số lớp mỗi trang <select class="select" id="cl-page-size"><option value="5">5</option><option value="8" selected>8</option><option value="10">10</option><option value="20">20</option></select></label><nav class="pagination" id="cl-pages" aria-label="Phân trang danh sách lớp"></nav></div>
+  </div>
+  <dialog class="dialog" id="cl-dialog" aria-labelledby="cl-d-title">
+    <div class="dialog-head"><h2 id="cl-d-title">Thêm lớp</h2><button type="button" class="dialog-x" data-close aria-label="Đóng">×</button></div>
+    <form id="cl-form" class="cl-form" novalidate>
+      <div class="dialog-body">
+        <div class="field"><label for="cl-name">Tên lớp *</label><input class="input" id="cl-name" name="name" required maxlength="100"></div>
+        <div class="field"><label for="cl-code">Mã lớp *</label><input class="input" id="cl-code" name="code" required maxlength="40"></div>
+        <div class="field"><label for="cl-form-grade">Khối *</label><select class="select" id="cl-form-grade" name="grade" required><option value="">Chọn khối</option><option value="1">Khối 1</option><option value="2">Khối 2</option><option value="3">Khối 3</option><option value="4">Khối 4</option><option value="5">Khối 5</option></select></div>
+        <fieldset class="cl-subjects"><legend>Môn phụ trách *</legend><div id="cl-subjects"></div></fieldset>
+        <div class="field"><label for="cl-year">Năm học *</label><input class="input" id="cl-year" name="year" required placeholder="2026-2027" pattern="[0-9]{4}-[0-9]{4}"></div>
+        <div class="field"><label for="cl-color">Màu đại diện</label><select class="select" id="cl-color" name="color"><option value="green">Xanh lá</option><option value="blue">Xanh dương</option><option value="amber">Vàng</option><option value="rose">Hồng</option></select></div>
+        <p class="cl-error" id="cl-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot"><button type="button" class="btn" data-close>Hủy</button><button class="btn btn-primary" type="submit">Lưu lớp</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="cl-delete-dialog" aria-labelledby="cl-delete-title">
+    <div class="dialog-head"><h2 id="cl-delete-title">Xóa lớp</h2><button type="button" class="dialog-x" data-close aria-label="Đóng">×</button></div>
+    <form id="cl-delete-form" class="cl-form" novalidate>
+      <div class="dialog-body">
+        <p id="cl-delete-note"></p>
+        <div class="field" id="cl-transfer-field"><label for="cl-transfer">Chuyển toàn bộ học sinh sang lớp *</label><select class="select" id="cl-transfer"></select></div>
+        <label class="check" id="cl-delete-check"><input type="checkbox" id="cl-delete-confirm">Tôi xác nhận chuyển học sinh và xóa lớp này.</label>
+        <p class="cl-error" id="cl-delete-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot"><button type="button" class="btn" data-close>Hủy</button><button class="btn cl-danger" type="submit">Xóa lớp</button></div>
+    </form>
+  </dialog>
+</section>

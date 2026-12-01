@@ -1,0 +1,95 @@
+/* 1. Khung sidebar; vị trí do layout responsive chung điều khiển */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Khu vực Logo & Tên thương hiệu */
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--topbar-h);
+  padding: 12px var(--space-6);
+  flex-shrink: 0;
+}
+
+.sb-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 3. Danh sách điều hướng chính (tự giãn để đẩy phần đáy xuống) */
+.sb-nav {
+  flex: 1;
+  padding: 0 var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+/* 4. Khu vực dưới cùng: Tài khoản & Cài đặt */
+.sb-bottom {
+  margin-top: auto;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* 5. Kiểu dáng chung cho tất cả các mục menu (cả trên và dưới) */
+.sb-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-medium);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.sb-link:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.sb-link.is-active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--fw-semibold);
+}
+
+/* 6. Ảnh đại diện tròn của mục Tài khoản */
+.sb-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sb-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 7. Icon bánh răng của mục Cài đặt */
+.sb-icon {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px; /* Căn thẳng hàng dọc với ảnh đại diện 24px phía trên */
+  flex-shrink: 0;
+}

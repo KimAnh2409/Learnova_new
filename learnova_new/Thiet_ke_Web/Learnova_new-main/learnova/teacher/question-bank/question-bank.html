@@ -1,0 +1,113 @@
+<section class="page-qb">
+  <div class="toolbar">
+    <input
+      class="input grow"
+      id="qb-search"
+      type="search"
+      placeholder="Tìm theo từ khóa, nội dung câu hỏi, chủ đề hoặc nhãn..."
+    />
+    <select class="select" id="qb-subject">
+      <option value="">Môn: Tất cả</option>
+    </select>
+    <select class="select" id="qb-grade">
+      <option value="">Khối: Tất cả</option>
+    </select>
+    <select class="select" id="qb-topic">
+      <option value="">Chủ đề: Tất cả</option>
+    </select>
+    <select class="select" id="qb-level">
+      <option value="">Mức độ: Tất cả</option>
+      <option value="Nhận biết">Nhận biết</option>
+      <option value="Thông hiểu">Thông hiểu</option>
+      <option value="Vận dụng">Vận dụng</option>
+    </select>
+    <select class="select" id="qb-sort">
+      <option value="new">Sắp xếp: Mới nhất</option>
+      <option value="level">Mức độ</option>
+      <option value="topic">Chủ đề</option>
+    </select>
+    <button class="btn" id="qb-clear-filter" type="button" hidden>
+      Xóa bộ lọc
+    </button>
+    <button
+      class="btn"
+      id="qb-save-filter"
+      type="button"
+      title="Lưu bộ lọc hiện tại"
+    >
+      ☆ Lưu bộ lọc
+    </button>
+    <button class="btn" id="qb-manage-tax" type="button">
+      Chủ đề &amp; Nhãn
+    </button>
+    <button class="btn" id="qb-bulk-import" type="button">
+      Nhập nhiều câu
+    </button>
+    <button class="btn btn-primary" id="qb-add" type="button">
+      + Tạo câu hỏi
+    </button>
+  </div>
+
+  <!-- Thanh bộ lọc đã lưu (NH07 - P3) -->
+  <div class="qb-saved-filters" id="qb-saved-filters" hidden></div>
+
+  <!-- Thanh Tab + Bộ đếm + Nút soạn đề kiểm tra (NH03, NH04, NH05) -->
+  <div class="qb-bar">
+    <div class="tabs qb-tabs" id="qb-tabs">
+      <button class="is-active" data-tab="all" type="button">
+        Tất cả <span id="qb-n-all">0</span>
+      </button>
+      <button data-tab="mine" type="button">
+        Của tôi <span id="qb-n-mine">0</span>
+      </button>
+      <button data-tab="fav" type="button">
+        Yêu thích <span id="qb-n-fav">0</span>
+      </button>
+    </div>
+    <div class="qb-actions">
+      <span class="muted" id="qb-found">Tìm thấy 0 câu</span>
+      <button
+        class="btn btn-primary"
+        id="qb-build-exam"
+        data-href="../assignments/assignments.html"
+        type="button"
+        disabled
+      >
+        Soạn đề kiểm tra (<span id="qb-selected-count">0</span> câu đã chọn)
+      </button>
+    </div>
+  </div>
+
+  <div class="qb-layout">
+    <div class="card">
+      <div class="table-wrap">
+        <table class="table qb-table">
+          <thead>
+            <tr>
+              <th style="width: 36px">
+                <input
+                  type="checkbox"
+                  id="qb-check-all"
+                  aria-label="Chọn tất cả câu hỏi"
+                />
+              </th>
+              <th>Câu hỏi</th>
+              <th>Môn</th>
+              <th>Khối</th>
+              <th>Chủ đề &amp; Nhãn</th>
+              <th>Mức độ</th>
+              <th>Dạng</th>
+              <th>Nguồn</th>
+            </tr>
+          </thead>
+          <tbody id="qb-body"></tbody>
+        </table>
+      </div>
+      <div class="qb-foot">
+        <span class="muted" id="qb-range"></span>
+        <div class="pagination" id="qb-pages"></div>
+      </div>
+    </div>
+    <aside class="card qb-preview" id="qb-preview"></aside>
+  </div>
+</section>

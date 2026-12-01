@@ -1,0 +1,141 @@
+<button class="tb-burger" id="tb-burger" aria-label="Mở menu">
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+  >
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+</button>
+<div class="tb-title">
+  <nav class="tb-crumbs" id="tb-crumbs" aria-label="Breadcrumb"></nav>
+  <h1 id="tb-heading">Tổng quan</h1>
+</div>
+
+<div class="tb-actions">
+  <span class="tb-chip" id="tb-health" hidden>
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z" />
+      <path d="M5 19 13 11" />
+    </svg>
+    <span id="tb-health-text">2/6 cây khỏe</span>
+  </span>
+
+  <!-- Chuông thông báo -->
+  <!-- Chuông thông báo -->
+  <div class="tb-dd">
+    <button
+      class="tb-bell"
+      id="tb-bell"
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-label="Thông báo"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+      </svg>
+      <span class="tb-badge" id="tb-bell-count" hidden>0</span>
+    </button>
+
+    <div class="tb-menu tb-notif" id="tb-notif" hidden>
+      <div class="tb-menu-head">
+        <strong>Thông báo</strong>
+        <button type="button" class="tb-link" id="tb-readall">
+          Đánh dấu tất cả đã đọc
+        </button>
+      </div>
+
+      <!-- Danh sách thông báo -->
+      <ul class="tb-notif-list" id="tb-notif-list"></ul>
+
+      <!-- Trạng thái rỗng khi không có thông báo nào -->
+      <div class="tb-notif-empty" id="tb-notif-empty" hidden>
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          <path d="m2 2 20 20" />
+        </svg>
+        <p>Bạn chưa có thông báo mới nào</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thẻ giáo viên -->
+  <div class="tb-dd">
+    <button
+      class="tb-user"
+      id="tb-user"
+      aria-haspopup="true"
+      aria-expanded="false"
+    >
+      <span class="tb-avatar" data-acc="initials">TL</span>
+      <span class="tb-user-text"
+        ><strong data-acc="name">Nguyễn Thu Lan</strong
+        ><small data-acc="role">Giáo viên Tiểu học</small></span
+      >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+    <div class="tb-menu tb-usermenu" id="tb-usermenu" hidden>
+      <div class="tb-um-head">
+        <span class="tb-avatar" data-acc="initials">TL</span>
+        <div>
+          <strong data-acc="name">Nguyễn Thu Lan</strong
+          ><small data-acc="email">thulan@learnova.vn</small
+          ><em data-acc="plan">Gói Pro</em>
+        </div>
+      </div>
+      <a class="tb-um-item" href="#/profile"
+        ><strong>Thông tin cá nhân</strong><small>Hồ sơ và mật khẩu</small></a
+      >
+      <a class="tb-um-item" href="#/billing"
+        ><strong>Thanh toán</strong><small>Gói dịch vụ và giao dịch</small></a
+      >
+      <button class="tb-um-item" id="tb-logout">
+        <strong>Đăng xuất</strong>
+      </button>
+    </div>
+  </div>
+</div>

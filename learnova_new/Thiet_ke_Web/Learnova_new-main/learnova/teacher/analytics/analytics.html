@@ -1,0 +1,50 @@
+<section class="page-an">
+  <div class="card an-filter">
+    <div class="an-filter-head">
+      <div><h2 class="card-title">Bộ lọc phân tích</h2><p class="card-sub" id="an-scope-label"></p></div>
+      <button class="btn" id="an-export">Xuất báo cáo</button><button class="btn btn-primary" id="an-send-top"><span aria-hidden="true">➤</span> <span id="an-send-top-label">Gửi kết quả cho phụ huynh</span></button>
+    </div>
+    <div class="an-grid">
+      <div class="field"><label for="an-class">Lớp</label><select class="select" id="an-class"></select></div>
+      <div class="field"><label for="an-student">Học sinh</label><select class="select" id="an-student"></select></div>
+      <div class="field"><label for="an-subject">Môn học</label><select class="select" id="an-subject"></select></div>
+      <div class="field"><label for="an-period">Thời gian</label><select class="select" id="an-period"></select></div>
+    </div>
+    <div class="field an-kind"><label for="an-kind">Loại bài</label><select class="select" id="an-kind"><option value="">Tất cả</option><option>Bài tập</option><option>Bài kiểm tra</option></select></div><div class="an-actions"><button class="btn" id="an-reset">Đặt lại</button></div>
+  </div>
+
+  <div class="stat-grid an-kpis" id="an-kpis"></div>
+
+  <div class="an-row">
+    <div class="card" data-chart="subjects"><h2 class="card-title">Điểm trung bình theo môn</h2><div class="an-chart" data-chart-output id="an-subjects"></div></div>
+    <div class="card" data-chart="levels"><h2 class="card-title">Mức đánh giá</h2><div class="an-chart" data-chart-output id="an-levels"></div></div>
+  </div>
+
+  <div class="card" data-chart="trend">
+    <div class="an-card-head"><div><h2 class="card-title">Xu hướng điểm</h2><p class="card-sub">Áp dụng thời gian đã chọn, hiển thị khi có ít nhất hai mốc điểm.</p></div><div class="an-legend" id="an-trend-legend"></div></div>
+    <div class="an-trend an-chart" data-chart-output id="an-trend"></div>
+  </div>
+
+  <div class="an-row">
+    <div class="card" data-chart="rates"><h2 class="card-title">Tỷ lệ nộp bài theo lớp</h2><div class="an-chart" data-chart-output></div></div>
+    <div class="card" data-chart="comparison"><h2 class="card-title">So sánh kết quả giữa các bài</h2><div data-chart-output></div></div>
+  </div>
+  <div class="card" data-chart="weakness"><h2 class="card-title">Chủ đề, dạng bài yếu và câu sai nhiều</h2><div data-chart-output></div></div>
+
+  <div class="card">
+    <div class="an-card-head"><div><h2 class="card-title" id="an-table-title">Kết quả chi tiết</h2><p class="card-sub" id="an-table-sub"></p></div><div id="an-table-actions"></div></div>
+    <div id="an-student-extra"></div>
+    <div class="table-wrap"><table class="table an-table" id="an-table"></table></div>
+  </div>
+
+  <div class="an-row">
+    <div class="card" id="an-watch-card" tabindex="-1"><h2 class="card-title">Học sinh cần quan tâm</h2><p class="card-sub">Điểm trung bình dưới 5 hoặc quá hạn từ 2 bài chưa nộp.</p><ul class="an-list" id="an-watch"></ul></div>
+    <div class="card"><h2 class="card-title">Lịch sử gửi cho phụ huynh</h2><p class="card-sub">Lịch sử ghi nhận trong trình duyệt; bản minh họa chưa gửi qua dịch vụ thực tế.</p><div class="table-wrap" id="an-history"></div></div>
+  </div>
+
+  <dialog class="dialog" id="an-dialog" aria-labelledby="an-d-title">
+    <div class="dialog-head"><div><h2 id="an-d-title">Gửi kết quả cho phụ huynh</h2><p class="card-sub" id="an-d-sub"></p></div><button class="dialog-x" data-close aria-label="Đóng">×</button></div>
+    <div class="dialog-body" id="an-d-body"></div>
+    <div class="dialog-foot"><button class="btn" data-close>Hủy</button><button class="btn btn-primary" id="an-d-send">Ghi nhận (bản minh họa)</button></div>
+  </dialog>
+</section>

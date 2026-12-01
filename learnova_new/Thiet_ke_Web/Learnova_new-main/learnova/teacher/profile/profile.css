@@ -1,0 +1,132 @@
+.page-pf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: var(--space-4);
+  align-items: start;
+}
+.pf-avatar-row {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+.pf-avatar {
+  flex: 0 0 80px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--color-chart-strong);
+  color: #fff;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  display: grid;
+  place-items: center;
+}
+.pf-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Ảnh đang xem trước, chưa lưu */
+.pf-avatar.is-pending {
+  outline: 3px dashed var(--color-primary);
+  outline-offset: 3px;
+}
+.pf-avatar-info {
+  min-width: 0;
+}
+.pf-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.pf-photo-error {
+  margin: var(--space-2) 0 0;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.pf-sub {
+  font-size: var(--fs-md);
+  margin: var(--space-6) 0 var(--space-3);
+}
+.pf-sub + .pf-hint {
+  margin: 0 0 var(--space-3);
+}
+.pf-save {
+  width: 100%;
+  padding: 13px;
+  margin-top: var(--space-2);
+}
+.pf-error {
+  color: var(--color-danger);
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--space-3);
+}
+.pf-side {
+  display: grid;
+  gap: var(--space-4);
+}
+.pf-plan {
+  margin-top: var(--space-4);
+}
+.pf-devices {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+.pf-devices li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+}
+.pf-devices small {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+.pf-dev-act {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+.pf-danger {
+  background: var(--color-danger-bg);
+}
+.pf-danger .card-title {
+  color: var(--color-danger);
+}
+.pf-danger p {
+  color: var(--color-danger);
+  margin-top: 6px;
+}
+.pf-danger-btn {
+  margin-top: var(--space-4);
+}
+.pf-dialog {
+  width: min(480px, 94vw);
+}
+@media (max-width: 1100px) {
+  .page-pf {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-avatar-row {
+    align-items: flex-start;
+  }
+}

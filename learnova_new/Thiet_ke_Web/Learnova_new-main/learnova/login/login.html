@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập – Learnova</title>
+  <link rel="icon" type="image/png" href="../assets/images/learnova-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="announce">Một không gian học tập. Ba vai trò cùng kết nối.</div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../landing_page/landing_page.html" aria-label="Learnova – về trang chủ"><img src="../assets/images/learnova-logo.png" width="200" height="67" alt="Learnova – Learn.Track.Grow"></a>
+      <a class="home" href="../landing_page/landing_page.html"><span class="home-label">Về trang giới thiệu</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap login-grid">
+      <section class="story" aria-labelledby="story-title">
+        <p class="tag">MỖI NGÀY, MỘT BƯỚC TIẾN</p>
+        <h2 id="story-title">Học tiếp hôm nay.<br><span>Tiến xa ngày mai.</span></h2>
+        <p class="story-copy">Trở lại với lớp học, tiếp tục luyện tập và cùng nhau nhìn thấy từng bước trưởng thành.</p>
+        <div class="progress-card" aria-hidden="true">
+          <div class="progress-head"><div><p class="progress-kicker">HÀNH TRÌNH CỦA BẠN</p><p class="progress-title">Từng bước, tốt hơn.</p></div><span class="progress-arrow">↗</span></div>
+          <div class="chart"><i style="--height: 18%"></i><i style="--height: 29%"></i><i style="--height: 42%"></i><i style="--height: 56%"></i><i style="--height: 69%"></i><i style="--height: 84%"></i><i style="--height: 100%"></i></div>
+        </div>
+        <p class="roles">Học sinh &nbsp;·&nbsp; Giáo viên &nbsp;·&nbsp; Phụ huynh</p>
+      </section>
+      <section class="form-panel" aria-labelledby="login-title">
+        <p class="tag">CHÀO MỪNG TRỞ LẠI</p>
+        <h1 id="login-title">Đăng nhập</h1>
+        <p class="intro">Tiếp tục hành trình học tập cùng Learnova.</p>
+        <form id="login-form">
+          <fieldset class="account-type">
+            <legend>Đăng nhập với vai trò</legend>
+            <label class="role-option"><input type="radio" name="role" value="teacher" checked><span>Giáo viên</span></label>
+            <label class="role-option"><input type="radio" name="role" value="student"><span>Học sinh</span><small>Sắp có</small></label>
+          </fieldset>
+          <fieldset class="credentials" id="credentials">
+          <div class="field"><label for="username">Email hoặc tên đăng nhập</label><div class="control"><input id="username" name="username" type="text" autocomplete="username" placeholder="Nhập email hoặc tên đăng nhập" required></div></div>
+          <div class="field"><label for="password">Mật khẩu</label><div class="control"><input class="password-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button class="show-password" id="show-password" type="button" aria-controls="password" aria-pressed="false">Hiện</button></div></div>
+          <div class="form-options"><label class="remember"><input type="checkbox" name="remember">Ghi nhớ đăng nhập</label><button class="text-link" id="forgot-password" type="button">Quên mật khẩu?</button></div>
+          </fieldset>
+          <p class="login-status" id="login-status" role="status" aria-live="polite" hidden></p>
+          <button class="submit" id="login-submit" type="submit">Đăng nhập <span aria-hidden="true">↗</span></button>
+        </form>
+        <details class="demo-account">
+          <summary>Tài khoản giáo viên dùng thử</summary>
+          <p>Email: <strong id="demo-email"></strong><br>Mật khẩu: <strong id="demo-password"></strong></p>
+          <button class="text-link" id="fill-demo" type="button">Điền tài khoản dùng thử</button>
+        </details>
+        <p class="signup">Chưa có tài khoản? <a class="text-link" id="register" href="../register/register.html">Đăng ký ngay</a></p>
+        <p class="form-end">Learn. Track. Grow.</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><p>© 2026 Learnova. Cùng nhau tiến bộ mỗi ngày.</p><a class="support" href="mailto:support@learnova.vn">Cần hỗ trợ? &nbsp; support@learnova.vn ↗</a></div></footer>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

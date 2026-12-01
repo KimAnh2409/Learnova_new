@@ -1,0 +1,48 @@
+<section class="page-overview">
+  <div class="ov-actions">
+    <button class="ov-action ov-action--primary" data-create>
+      <span class="ov-ico">+</span><span><strong>Tạo bài mới</strong><small>Bài tập hoặc kiểm tra</small></span>
+    </button>
+    <button class="ov-action" data-grade-next>
+      <span class="ov-ico">✎</span><span><strong>Chấm bài</strong><small id="ov-pending"></small></span>
+    </button>
+    <button class="ov-action" data-go="#/analytics">
+      <span class="ov-ico">➤</span><span><strong>Gửi báo cáo cho phụ huynh</strong><small id="ov-report"></small></span>
+    </button>
+  </div>
+
+  <div class="stat-grid ov-stats" id="ov-stats"></div>
+
+  <div class="card ov-garden">
+    <div class="ov-garden-head">
+      <div>
+        <h2 class="card-title">Vườn lớp học</h2>
+        <p class="card-sub">Mỗi lớp là một cây, lớn lên theo tỷ lệ nộp bài. Bấm cây để xem lớp. Tưới nước ghi nhận nhắc học sinh chưa nộp bài (bản minh họa).</p>
+      </div>
+      <span class="badge" id="ov-garden-count"></span>
+    </div>
+    <div class="ov-garden-grid" id="ov-garden-grid"></div>
+  </div>
+
+  <div class="ov-row">
+    <div class="card">
+      <h2 class="card-title">Việc cần xử lý ngay</h2>
+      <ul class="ov-todo" id="ov-todo"></ul>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Tỷ lệ nộp bài (%)</h2>
+      <div class="toolbar ov-chart-controls">
+        <label>Lớp<select class="select" id="ov-chart-class"></select></label>
+        <label>Thời gian<select class="select" id="ov-chart-period"><option value="week">Theo tuần</option><option value="month">Theo tháng</option></select></label>
+        <label>Biểu đồ<select class="select" id="ov-chart-type"><option value="bar">Cột</option><option value="line">Đường</option></select></label>
+      </div>
+      <div class="ov-chart" id="ov-chart"></div>
+      <p class="muted ov-chart-note" id="ov-chart-note"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Bài kiểm tra &amp; hoạt động gần đây</h2>
+    <ul class="ov-recent" id="ov-recent"></ul>
+  </div>
+</section>

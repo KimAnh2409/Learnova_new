@@ -1,0 +1,59 @@
+.page-sp {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 1000px;
+}
+.sp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.sp-contact {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.sp-contact a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sp-form {
+  display: grid;
+  gap: var(--space-4);
+}
+.sp-form .pf-error {
+  margin: 0;
+}
+.sp-faq {
+  margin-top: var(--space-3);
+}
+.sp-faq details {
+  border-top: 1px solid var(--color-border);
+  padding: 14px 0;
+}
+.sp-faq details:first-child {
+  border-top: 0;
+}
+.sp-faq summary {
+  cursor: pointer;
+  font-weight: var(--fw-medium);
+}
+.sp-faq p {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+.sp-faq a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 800px) {
+  .sp-top {
+    grid-template-columns: 1fr;
+  }
+}

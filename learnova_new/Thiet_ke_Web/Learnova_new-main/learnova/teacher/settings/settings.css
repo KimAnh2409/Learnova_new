@@ -1,0 +1,205 @@
+.page-st {
+  max-width: 880px;
+}
+.st-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.st-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+.st-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+}
+.st-row:first-child {
+  border-top: 0;
+}
+.st-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.st-row-title {
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+.st-row small {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+/* Nút gạt bật/tắt: be nhạt = tắt, vàng nhạt = bật */
+.page-st .switch {
+  --sw-off: #eae3d1; /* be nhạt */
+  --sw-off-border: #cfc6ad;
+  --sw-on: #f3dc8f; /* vàng nhạt */
+  --sw-on-border: #d9b84f;
+  --sw-thumb: #fffdf6;
+  --sw-thumb-on: #8a5a12; /* nâu vàng, khớp màu cảnh báo của hệ thống */
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+.page-st .switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.page-st .switch-track {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border: 1px solid var(--sw-off-border);
+  border-radius: var(--radius-pill);
+  background: var(--sw-off);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.page-st .switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sw-thumb);
+  border: 1px solid var(--sw-off-border);
+  box-shadow: 0 1px 2px rgba(60, 50, 20, 0.2);
+  transition:
+    transform 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+}
+.page-st .switch input:checked + .switch-track {
+  background: var(--sw-on);
+  border-color: var(--sw-on-border);
+}
+.page-st .switch input:checked + .switch-track::after {
+  transform: translateX(20px);
+  background: var(--sw-thumb-on);
+  border-color: var(--sw-thumb-on);
+}
+.page-st .switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.page-st .switch input:disabled {
+  cursor: not-allowed;
+}
+.page-st .switch input:disabled + .switch-track {
+  opacity: 0.55;
+}
+
+/* Chọn cỡ chữ */
+.st-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.st-seg label {
+  position: relative;
+}
+.st-seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.st-seg span {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-weight: var(--fw-medium);
+}
+.st-seg input:checked + span {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.st-seg input:focus-visible + span {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.st-preview {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px dashed var(--color-primary-soft-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+.st-preview p {
+  margin-top: 4px;
+}
+
+.st-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.st-fields small {
+  font-size: var(--fs-xs);
+}
+.st-fields .input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.st-error {
+  margin: 0;
+}
+
+.st-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) 0;
+  background: var(--color-bg);
+}
+.st-actions-btns {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.st-status {
+  font-size: var(--fs-sm);
+}
+.st-status.is-dirty {
+  color: var(--color-warning-text);
+}
+
+@media (max-width: 600px) {
+  .st-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .st-actions-btns .btn {
+    flex: 1;
+  }
+}

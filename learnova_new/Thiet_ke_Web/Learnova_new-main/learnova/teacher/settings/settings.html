@@ -1,0 +1,106 @@
+<section class="page-st">
+  <form id="st-form" class="st-form" novalidate>
+    <div class="card st-card" aria-labelledby="st-h-notify">
+      <h2 class="card-title" id="st-h-notify">Thông báo</h2>
+      <p class="card-sub">Bật hoặc tắt từng loại thông báo bạn muốn nhận.</p>
+      <ul class="st-list" id="st-notify"></ul>
+    </div>
+
+    <div class="card st-card" aria-labelledby="st-h-look">
+      <h2 class="card-title" id="st-h-look">Giao diện</h2>
+      <p class="card-sub">
+        Chọn cỡ chữ dễ đọc nhất cho bạn. Áp dụng cho toàn bộ ứng dụng sau khi
+        lưu.
+      </p>
+      <div
+        class="st-seg"
+        id="st-font"
+        role="radiogroup"
+        aria-label="Cỡ chữ"
+      ></div>
+      <div class="st-preview" id="st-preview" aria-live="polite">
+        <strong>Xem trước</strong>
+        <p>Lớp 8A1 có 2 bài đang chờ chấm và 1 học sinh cần quan tâm.</p>
+      </div>
+    </div>
+
+    <div class="card st-card" aria-labelledby="st-h-attn">
+      <h2 class="card-title" id="st-h-attn">
+        Tiêu chí “học sinh cần quan tâm”
+      </h2>
+      <p class="card-sub">
+        Học sinh được đưa vào danh sách cần quan tâm theo hai tiêu chí dưới đây.
+        Mặc định: điểm trung bình dưới 5 hoặc có từ 2 bài quá hạn.
+      </p>
+      <div class="st-fields">
+        <div class="field">
+          <label for="st-avg">Điểm trung bình dưới</label>
+          <input
+            class="input"
+            id="st-avg"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="10"
+            step="0.1"
+          />
+          <small class="muted">Thang điểm 10 (0 – 10)</small>
+        </div>
+        <div class="field">
+          <label for="st-overdue">Số bài quá hạn từ</label>
+          <input
+            class="input"
+            id="st-overdue"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="20"
+            step="1"
+          />
+          <small class="muted">Từ 1 đến 20 bài</small>
+        </div>
+        <div class="field">
+          <label for="st-mode">Điều kiện kết hợp</label>
+          <select class="select" id="st-mode"></select>
+          <small class="muted"
+            >Chọn “một trong hai” để không bỏ sót học sinh.</small
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="card st-card" aria-labelledby="st-h-filter">
+      <h2 class="card-title" id="st-h-filter">Bộ lọc mặc định</h2>
+      <p class="card-sub">
+        Các danh sách và báo cáo sẽ mở sẵn với bộ lọc này; bạn vẫn đổi được bất
+        cứ lúc nào.
+      </p>
+      <div class="st-fields">
+        <div class="field">
+          <label for="st-f-subject">Môn học</label>
+          <select class="select" id="st-f-subject"></select>
+        </div>
+        <div class="field">
+          <label for="st-f-range">Khoảng thời gian</label>
+          <select class="select" id="st-f-range"></select>
+        </div>
+        <div class="field">
+          <label for="st-f-sort">Sắp xếp danh sách học sinh</label>
+          <select class="select" id="st-f-sort"></select>
+        </div>
+      </div>
+    </div>
+
+    <p class="pf-error st-error" id="st-error" role="alert" hidden></p>
+
+    <div class="st-actions">
+      <span class="muted st-status" id="st-status" role="status"></span>
+      <div class="st-actions-btns">
+        <button type="button" class="btn" id="st-reset">
+          Khôi phục mặc định
+        </button>
+        <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+      </div>
+    </div>
+  </form>
+</section>
